@@ -359,14 +359,15 @@ Singleton {
         // 0.11 pt below its baseline at appleSize -> 23.9
         readonly property real titleBaseline: 21
         readonly property real appleBaseline: 23.9
-        // the Apple logo is U+F8FF of SF Pro (themes/fonts): ink 0.616 x 0.757 em, so 20.75 pt gives the
-        // measured 13 x 15.5 pt ink (12.8 x 15.7) centred at x 27 in the 10..44 item (Q-menubar-07)
-        readonly property real appleSize: 20.75
-        // 27.2.1 AX title frames (Q-menubar-05, -07): Apple item 10..44 around its 13 pt glyph, every title = text
+        // Pulsar OS mark (shell/assets/pulsar/pulsar-mark-mono-{ink,white}.svg, 77 x 70): 15.5 pt tall like the
+        // Apple glyph ink it replaces (8.5..24 in the 34 pt bar, Q-menubar-07), 17.05 pt wide
+        readonly property real markHeight: 15.5
+        readonly property real markWidth: 15.5 * 77 / 70
+        // 27.2.1 AX title frames (Q-menubar-05, -07): logo item starts at 10, every title = text
         // + ~10.5 a side, neighbours overlap 1 pt; the clock ends 20 pt from the right edge (Q-menubar-09)
         readonly property real leftMargin: 10
         readonly property real rightMargin: 20
-        readonly property real appleWidth: 13           // content width of the logo item (Apple glyph ink 13)
+        readonly property real appleWidth: markWidth        // content width of the logo item
         readonly property real titleHPadding: 10.5
         readonly property real titleSpacing: -1
         // open title pill: capsule 4 pt outside the title frame, y 5.25..28.75 (Q-menubar-05)

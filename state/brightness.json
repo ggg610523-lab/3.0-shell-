@@ -1,6 +1,6 @@
 {
-  "value": 0.15,
+  "value": 0.3253,
   "available": true,
-  "source": "ddc",
+  "source": "backlight",
   "probe": 2
 }

@@ -17,8 +17,8 @@ Singleton {
     // hyprk's own apps (sibling dirs of shell/), with the stock app used when one is missing
     readonly property var hyprkApps: ({
         // fallbacks: first installed command runs; their windows count as this app's
-        "hyprk-finder": { id: "hyprk-finder", name: "Finder", icon: "hyprk-finder", run: "finder/run.sh",
-                          fallbacks: ["nautilus", "thunar", "dolphin"], alsoIds: ["org.gnome.Nautilus", "nautilus", "thunar", "org.kde.dolphin"] },
+        "hyprk-finder": { id: "hyprk-finder", name: "Files", icon: "hyprk-finder", command: "pulsar-files",
+                          fallbacks: ["nautilus", "thunar", "dolphin"], alsoIds: ["pulsar-files", "es.inled.pulsar.Files", "org.gnome.Nautilus", "nautilus", "thunar", "org.kde.dolphin"] },
         "org.hyprk.Settings": { id: "org.hyprk.Settings", name: "System Settings", icon: "settings", run: "settings/run.sh",
                                 fallbacks: ["gnome-control-center"], alsoIds: ["org.gnome.Settings", "gnome-control-center"] },
     })
@@ -458,11 +458,13 @@ Singleton {
     // args: passed to the app (and its fallback); "xdg:<NAME>" becomes that XDG user dir, "home" the home folder
     function runHyprkApp(id, env, args) {
         const app = hyprkApps[id];
-        const run = Quickshell.shellDir + "/../" + app.run;
-        const alts = app.fallbacks.map(c => `command -v ${c} >/dev/null && exec ${c} "$@";`).join(" ");
+        const run = app.run ? Quickshell.shellDir + "/../" + app.run : "";
+        const cmds = (app.command ? [app.command] : []).concat(app.fallbacks || [])
+            .map(c => `command -v ${c} >/dev/null && exec ${c} "$@";`).join(" ");
+        const own = run ? `[ -x "${run}" ] && exec "${run}" "$@"; ` : "";
         const vars = Object.keys(env || {}).map(k => k + "=" + env[k]);
         const fix = `case "$1" in xdg:*) set -- "$(xdg-user-dir "\${1#xdg:}")";; home) set -- "$HOME";; esac;`;
-        Quickshell.execDetached(["env"].concat(vars, ["sh", "-c", `${fix} [ -x "${run}" ] && exec "${run}" "$@"; ${alts} exit 1`, "sh"], args || []));
+        Quickshell.execDetached(["env"].concat(vars, ["sh", "-c", `${fix} ${own}${cmds} exit 1`, "sh"], args || []));
         markLaunching(id);
     }
     function openSettings() { runHyprkApp("org.hyprk.Settings"); }
@@ -516,7 +518,7 @@ Singleton {
         if (out.length > 0) out.push({ sep: true });
         // Finder's own rows (live/dock/dock-menus.json "Finder"); the folder rows have no feature here: disabled
         if (item.id === "hyprk-finder")
-            out.push({ label: "New Finder Window", action: () => root.openFinder("") }, { label: "New Smart Folder", disabled: true },
+            out.push({ label: "New Files Window", action: () => root.openFinder("") }, { label: "New Smart Folder", disabled: true },
                      { label: "Find…", action: () => { Panels.open = "spotlight"; } }, { sep: true },
                      { label: "Go to Folder…", disabled: true }, { label: "Connect to Server…", disabled: true }, { sep: true });
         // and nothing else: Finder has no Options and no Quit (dock-menus.json "Finder" ends Show All Windows, Show/Hide)

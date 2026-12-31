@@ -139,7 +139,7 @@ ShellWindow {
     // 12/24h and date order follow the time locale like macOS (LC_ALL > LC_TIME > LANG)
     readonly property var clockStyle: Clock.styleFor(Quickshell.env("LC_ALL") || Quickshell.env("LC_TIME") || Quickshell.env("LANG"))
 
-    // ---------- left: Apple logo (the Apple menu) + app name + menus ----------
+    // ---------- left: Pulsar mark (the Apple menu) + app name + menus ----------
     Row {
         id: left
         anchors.left: parent.left
@@ -156,16 +156,18 @@ ShellWindow {
 
         MenuTitle {
             menuIndex: 0
-            // the Mac's glyph: SF Pro U+F8FF at the measured ink box and position (Theme.menuBar.appleSize)
-            Text {
-                readonly property real s: Theme.menuBar.appleSize
-                // ink x 95..1356 of 2048 units: centre the ink, not the advance, in the 13 pt content
-                x: Theme.menuBar.titleHPadding + (Theme.menuBar.appleWidth - 1261 / 2048 * s) / 2 - 95 / 2048 * s
-                y: Theme.menuBar.appleBaseline - baselineOffset
-                text: ""
-                color: bar.fg
-                font.family: "SF Pro"
-                font.pixelSize: s
+            // Pulsar OS mark: ink on a light menu bar, white on a dark one (bar.fg picks the mode)
+            Image {
+                x: Theme.menuBar.titleHPadding + (Theme.menuBar.appleWidth - width) / 2
+                // centred where the Apple ink was (8.5..24 in the 34 pt bar, Q-menubar-07)
+                y: 8.5
+                width: Theme.menuBar.markWidth
+                height: Theme.menuBar.markHeight
+                source: Quickshell.shellDir + (Theme.menuBarLight && !bar.onBlack ? "/assets/pulsar/pulsar-mark-mono-ink.svg"
+                                                                                : "/assets/pulsar/pulsar-mark-mono-white.svg")
+                sourceSize: Qt.size(Math.ceil(width * 2), Math.ceil(height * 2))
+                smooth: true
+                fillMode: Image.PreserveAspectFit
             }
             contentWidth: Theme.menuBar.appleWidth
         }

@@ -185,6 +185,8 @@ FC
     export XCURSOR_PATH="$HYPRK_ROOT/themes/cursors/theme:${XCURSOR_PATH:-/usr/share/icons}"
     export XCURSOR_THEME=hyprk-cursors HYPRCURSOR_THEME=hyprk-cursors XCURSOR_SIZE=24 HYPRCURSOR_SIZE=24
 
+    # fontconfig writes its own cache links inside the private cache; remove them before the check
+    _hyprk_sweep "$dir/cache/hyprk-fontconfig"
     # last check: nothing hyprk wrote can lead into your real dirs
     _hyprk_verify "$dir" "${owned[@]}" "$dir/state" "$dir/cache" || return 1
 

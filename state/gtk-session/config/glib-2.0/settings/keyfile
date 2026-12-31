@@ -3,8 +3,8 @@
 button-layout='close,minimize,maximize:'
 
 [org/gnome/desktop/interface]
-gtk-theme='MacOS27-Dark'
-color-scheme='prefer-dark'
+gtk-theme='MacOS27'
+color-scheme='prefer-light'
 font-name='SF Pro 10'
 monospace-font-name='SF Mono 10'
 cursor-theme='hyprk-cursors'

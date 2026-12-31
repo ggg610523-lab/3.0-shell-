@@ -1,6 +1,6 @@
 {
-  "mode": "dark",
-  "dark": true,
+  "mode": "light",
+  "dark": false,
   "reduceTransparency": false,
   "increaseContrast": false,
   "reduceMotion": false,
